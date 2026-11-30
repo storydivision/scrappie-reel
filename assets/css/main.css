@@ -121,6 +121,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 
 /* Sections */
 .section { padding: var(--section-y) var(--gutter); }
+/* Nav anchors: land the eyebrow ~24px from the top, not a full --section-y below it. */
+.section[id] { scroll-margin-top: calc(24px - var(--section-y)); }
 .section-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; margin-bottom: 64px; }
 .section-intro { margin: 0; max-width: 340px; font-size: 16px; color: var(--muted); }
 
@@ -139,6 +141,12 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .tile-media video { opacity: 0; }
 .tile.is-playing video { opacity: 1; }
 .tile:hover .tile-media img, .tile:hover .tile-media video { transform: scale(1.03); }
+.tile-play {
+  position: absolute; left: 20px; bottom: 20px; display: inline-flex; align-items: center; justify-content: center;
+  width: 52px; height: 52px; padding-left: 3px; border-radius: 999px; background: var(--accent); color: var(--ground);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, .35); transition: transform .3s ease;
+}
+.tile:hover .tile-play, .tile:focus-visible .tile-play { transform: scale(1.12); }
 .tile-caption { display: flex; align-items: baseline; gap: 16px; margin-top: 20px; }
 .tile-num { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .tile-title { font-family: var(--font-display); font-size: 30px; line-height: 1.15; }
@@ -298,6 +306,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
       color-mix(in srgb, var(--ground) 97%, transparent) 100%);
   }
   .hero-content { display: block; }
+  .tile-play { left: 14px; bottom: 14px; width: 44px; height: 44px; }
   .hero .eyebrow { font-size: 11px; margin-bottom: 20px; }
   .hero-aside { width: auto; }
   .hero-aside p { margin: 24px 0 28px; font-size: 16px; }
@@ -342,7 +351,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   html { scroll-behavior: auto; }
   .hero-video { display: none; }
   .hero-mosaic { display: block; animation: none; }
-  .tile-media img, .tile-media video, .brand img { transition: none; }
+  .tile-media img, .tile-media video, .tile-play, .brand img { transition: none; }
   .player[open] { animation: none; }
   .logos-track { animation: none; width: auto; }
   .logos-marquee { margin-inline: 0; -webkit-mask-image: none; mask-image: none; }

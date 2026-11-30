@@ -15,7 +15,8 @@
       <a class="tile" href="#film-{{ .File.ContentBaseName }}" data-film="film-{{ .File.ContentBaseName }}">
         <span class="tile-media">
           <img src="{{ printf "images/%s" .Params.image | relURL }}" alt="" loading="lazy" decoding="async">
-          {{ if .Params.video }}<video data-trailer muted loop playsinline preload="none" aria-hidden="true"><source src="{{ printf "images/%s.mp4" $stem | relURL }}" type="video/mp4"></video>{{ end }}
+          {{ if .Params.video }}<video data-trailer muted loop playsinline preload="none" aria-hidden="true"><source src="{{ printf "images/%s.mp4" $stem | relURL }}" type="video/mp4"></video>
+          <span class="tile-play" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 4l13 8-13 8z"/></svg></span>{{ end }}
         </span>
         <span class="tile-caption">
           <span class="tile-num">{{ printf "%02d" (add $i 1) }}</span>
