@@ -228,6 +228,10 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .socials a { display: flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--muted); transition: color .2s, transform .2s; }
 .socials a:hover { color: var(--accent); transform: translateY(-2px); }
 .social-icon { display: block; }
+/* Hero socials (params.hero.socials): icons right of the description, wrap below on narrow screens. */
+.hero-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 32px; }
+.hero-meta p { margin: 0; }
+.hero-meta .socials { margin: 0 -11px; }
 
 /* Footer */
 .site-footer {
@@ -310,6 +314,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   .hero .eyebrow { font-size: 11px; margin-bottom: 20px; }
   .hero-aside { width: auto; }
   .hero-aside p { margin: 24px 0 28px; font-size: 16px; }
+  .hero-meta { margin: 24px 0 28px; }
+  .hero-meta p { margin: 0; }
   .reel-btn { display: flex; width: 100%; }
 
   .section-head { display: block; margin-bottom: 40px; }

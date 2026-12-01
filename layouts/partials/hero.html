@@ -13,7 +13,8 @@
       <h1 class="display">{{ $h.headline | default site.Title | safeHTML }}<span class="dot">.</span></h1>
     </div>
     <div class="hero-aside">
-      {{ with site.Params.description }}<p>{{ . }}</p>{{ end }}
+      {{ if $h.socials }}<div class="hero-meta">{{ with site.Params.description }}<p>{{ . }}</p>{{ end }}{{ partial "socials.html" . }}</div>
+      {{ else }}{{ with site.Params.description }}<p>{{ . }}</p>{{ end }}{{ end }}
       {{ with $h.reel }}{{ with site.GetPage . }}
       <a class="reel-btn" href="#film-{{ .File.ContentBaseName }}" data-film="film-{{ .File.ContentBaseName }}">
         <span class="reel-btn-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M7 4l13 8-13 8z"/></svg></span>

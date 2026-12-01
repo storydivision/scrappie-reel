@@ -1,0 +1,11 @@
+{{- $s := site.Params -}}
+{{- if or $s.instagram $s.bluesky $s.tiktok $s.twitter $s.linkedin $s.vimeo -}}
+<ul class="socials">
+  {{ with $s.instagram }}<li><a href="https://instagram.com/{{ . }}" rel="noopener" aria-label="Instagram" title="Instagram">{{ partial "social-icon.html" "instagram" }}</a></li>{{ end }}
+  {{ with $s.bluesky }}<li><a href="https://bsky.app/profile/{{ . }}" rel="noopener" aria-label="Bluesky" title="Bluesky">{{ partial "social-icon.html" "bluesky" }}</a></li>{{ end }}
+  {{ with $s.tiktok }}<li><a href="https://tiktok.com/@{{ . }}" rel="noopener" aria-label="TikTok" title="TikTok">{{ partial "social-icon.html" "tiktok" }}</a></li>{{ end }}
+  {{ with $s.twitter }}<li><a href="https://x.com/{{ . }}" rel="noopener" aria-label="X" title="X">{{ partial "social-icon.html" "x" }}</a></li>{{ end }}
+  {{ with $s.linkedin }}<li><a href="https://www.linkedin.com/{{ . }}" rel="noopener" aria-label="LinkedIn" title="LinkedIn">{{ partial "social-icon.html" "linkedin" }}</a></li>{{ end }}
+  {{ with $s.vimeo }}<li><a href="https://vimeo.com/{{ . }}" rel="noopener" aria-label="Vimeo" title="Vimeo">{{ partial "social-icon.html" "vimeo" }}</a></li>{{ end }}
+</ul>
+{{- end -}}

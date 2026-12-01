@@ -51,7 +51,7 @@ params:
   logo: /images/logo.png                 # light logo on dark; falls back to the name as text
   description: "Small-crew video production for brands with a story to tell."
   email: "hello@example.com"             # shown in Contact; obfuscated in the HTML
-  instagram: "handle"                    # also: tiktok, twitter, linkedin, vimeo
+  instagram: "handle"                    # also: bluesky (full handle, e.g. name.bsky.social), tiktok, twitter, linkedin, vimeo
   ctaLabel: "Start a project"            # nav button, links to #contact
 
   brand:
@@ -71,6 +71,7 @@ params:
     poster: images/hero.jpg              # optional
     reel: /gallery/showreel              # optional: hero button opens this film
     reelLabel: "Watch the reel"
+    socials: true                        # optional: social icons beside the description
 
   work:
     intro: "A short list, on purpose."   # optional; eyebrow / heading also settable
