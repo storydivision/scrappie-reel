@@ -2,10 +2,20 @@
 {{- $page := site.GetPage "/contact" -}}
 <section class="section contact" id="contact">
   <h2 class="eyebrow">{{ $c.eyebrow | default (and $page $page.Title) | default (T "contact") }}</h2>
-  <p class="display contact-heading">{{ $c.heading | default (T "contactHeading") | safeHTML }}<span class="dot">.</span></p>
+  {{- $heading := $c.heading | default (T "contactHeading") | safeHTML }}
+  {{- with $c.reveal }}
+  {{- /* Turnstile-gated reveal: heading is the button; details come from a server endpoint, never in the HTML. */}}
+  {{- $hint := .label | default (T "revealHint") }}
+  <button type="button" class="display contact-heading contact-reveal" aria-expanded="false" aria-label="{{ replaceRE `<br\s*/?>` " " $heading | plainify }}. {{ $hint }}" aria-controls="contact-details"
+    data-sitekey="{{ .siteKey }}" data-endpoint="{{ .endpoint | default "/api/contact" }}"
+    data-checking="{{ T "revealChecking" }}" data-failed="{{ T "revealFailed" }}">{{ $heading }}<span class="dot">.</span><span class="contact-reveal-hint">{{ $hint }} <span aria-hidden="true">→</span></span></button>
+  <div id="contact-details" class="contact-details" hidden><div class="contact-turnstile"></div><p class="contact-status" role="status"></p></div>
+  {{- else }}
+  <p class="display contact-heading">{{ $heading }}<span class="dot">.</span></p>
+  {{- end }}
   {{ with $page }}{{ with .Content }}<div class="contact-intro">{{ . }}</div>{{ end }}{{ end }}
   <div class="contact-row">
-    <p class="contact-email">{{ partial "email.html" . }}</p>
+    {{ with site.Params.email }}<p class="contact-email">{{ partial "email.html" $ }}</p>{{ end }}
     {{ if not (site.Params.footer | default dict).socials }}{{ partial "socials.html" . }}{{ end }}
   </div>
 </section>

@@ -73,6 +73,12 @@ params:
     reelLabel: "Watch the reel"
     socials: true                        # optional: social icons beside the description
 
+  contact:
+    reveal:                              # optional: "Let's make something" becomes a button; phone + email load after a Cloudflare Turnstile check
+      siteKey: "0x..."                   # Turnstile site key (public)
+      endpoint: /api/contact             # POST { token } -> { phone, email }; you provide it (e.g. a Cloudflare Pages Function)
+      # label: "Phone + email"
+
   footer:
     socials: true                        # optional: social icons in the footer row (instead of the contact section)
 

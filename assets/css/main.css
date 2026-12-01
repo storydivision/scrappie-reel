@@ -218,6 +218,15 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 /* Contact */
 .contact { padding-bottom: calc(var(--section-y) * .75); }
 .contact-heading { margin: 28px 0 64px; font-size: clamp(72px, 10.5vw, 152px); line-height: 0.94; }
+.contact-reveal { display: block; padding: 0; border: 0; background: none; color: inherit; font-weight: inherit; letter-spacing: inherit; text-align: left; cursor: pointer; }
+.contact-reveal:hover, .contact-reveal:focus-visible { color: var(--accent); }
+.contact-reveal:hover .dot { color: var(--text); }
+.contact-reveal-hint { display: block; margin-top: 24px; font-family: var(--font-body); font-size: 15px; font-weight: 500; letter-spacing: .02em; line-height: 1.4; color: var(--muted); }
+.contact-details { margin: -32px 0 48px; }
+.contact-status { margin: 0; font-size: 15px; color: var(--muted); }
+.contact-status:empty { display: none; }
+.contact-links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 48px; font-family: var(--font-display); font-size: clamp(26px, 3.3vw, 48px); line-height: 1.2; }
+.contact-links a { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: .25em; }
 .contact-intro { max-width: 36em; margin: -16px 0 48px; font-size: 18px; color: color-mix(in srgb, var(--text) 70%, var(--muted)); }
 .contact-intro p { margin: 0 0 1em; }
 .contact-intro p:last-child { margin-bottom: 0; }
