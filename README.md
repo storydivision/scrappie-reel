@@ -73,6 +73,9 @@ params:
     reelLabel: "Watch the reel"
     socials: true                        # optional: social icons beside the description
 
+  footer:
+    socials: true                        # optional: social icons in the footer row (instead of the contact section)
+
   work:
     intro: "A short list, on purpose."   # optional; eyebrow / heading also settable
 

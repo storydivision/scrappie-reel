@@ -6,6 +6,6 @@
   {{ with $page }}{{ with .Content }}<div class="contact-intro">{{ . }}</div>{{ end }}{{ end }}
   <div class="contact-row">
     <p class="contact-email">{{ partial "email.html" . }}</p>
-    {{ partial "socials.html" . }}
+    {{ if not (site.Params.footer | default dict).socials }}{{ partial "socials.html" . }}{{ end }}
   </div>
 </section>

@@ -240,6 +240,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   font-size: 13px; color: var(--muted);
 }
 .footer-logo { height: 32px; width: auto; opacity: .8; }
+.site-footer .socials { margin: 0; }
 .site-footer a { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; text-decoration: none; }
 
 /* Player dialog */
@@ -343,6 +344,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   .socials { margin: 20px 0 0 -11px; }
 
   .site-footer { padding-bottom: 32px; }
+  .site-footer:has(.socials) { flex-wrap: wrap; row-gap: 8px; }
+  .site-footer .socials { order: -1; width: 100%; margin-left: -11px; }
   .footer-logo { display: none; }
 
   .player-foot { flex-direction: column-reverse; }
