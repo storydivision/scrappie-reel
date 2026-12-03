@@ -73,8 +73,12 @@
   function open(id) {
     var dialog = document.getElementById(id);
     if (!dialog || !dialog.showModal) return false;
+    // Prev/next swaps dialogs: skip the fade-in or the page flashes through the backdrop.
+    dialog.classList.toggle('is-swap', !!current && current !== dialog);
     if (current && current !== dialog) closeDialog(current);
     if (!dialog.open) dialog.showModal();
+    // Warm prev/next players so the swap lands on the warm path (no Video.js re-skin, iOS play() works).
+    dialog.querySelectorAll('.player-nav [data-film]').forEach(warm);
     current = dialog;
 
     var iframe = dialog.querySelector('iframe[data-src]');
