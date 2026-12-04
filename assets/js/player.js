@@ -27,7 +27,9 @@
     if (el.dataset.poster) el.setAttribute('poster', el.dataset.poster);
     var player = videojs(el, {
       playsinline: true,
-      preload: 'metadata',
+      // 'none': warmed players hold a source but fetch no playlists/segments until play().
+      // ('metadata' made VHS buffer ~30s of every warmed film: 35MB in 8s idle.)
+      preload: 'none',
       playbackRates: [0.5, 1, 1.25, 1.5, 2],
       html5: { vhs: { overrideNative: false, enableLowInitialPlaylist: true } }
     });
@@ -99,7 +101,7 @@
           var p = initVjsPlayer(el);
           setVjsSources(p, el);
           el.__vjsSetupStarted = true;
-          p.one('loadedmetadata', function () { p.play().catch(function () {}); });
+          p.play().catch(function () {});
         }).catch(function (e) { console.error('vjs load failed', e); });
       }
     }
