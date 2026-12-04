@@ -84,6 +84,7 @@ params:
 
   work:
     intro: "A short list, on purpose."   # optional; eyebrow / heading also settable
+    sizes: "(min-width: 64em) 30vw, (min-width: 48em) 45vw, 92vw"  # optional <img sizes> fallback if your CSS changes the grid; see Films
 
   logos:                                 # optional section: scrolling client logos
     items:
@@ -138,6 +139,19 @@ Optional notes, shown under the player.
 | YouTube | `https://youtu.be/dQw4w9WgXcQ` (embedded via youtube-nocookie.com) |
 | MP4 | `https://cdn.example.com/film.mp4` |
 | HLS | `https://cdn.example.com/film/master.m3u8`, plus optional `videoFallback = ".../film.mp4"` |
+
+**Still spec:** 1280×720 (16:9), sRGB, metadata stripped, JPEG q80 progressive 4:2:0 (~70 KB). It is the grid fallback and the player poster.
+
+**AVIF stills (optional, recommended):** next to `my-film.jpg`, add `my-film.avif` (1280 wide) and `my-film-640.avif` (640 wide), AVIF q60 (~30 KB and ~13 KB). When `my-film.avif` exists, the grid serves a `<picture>` with both widths and the browser picks one. With ImageMagick:
+
+```sh
+magick src.png -colorspace sRGB -resize 1280x720^ -gravity center -extent 1280x720 -strip base.png
+magick base.png -sampling-factor 4:2:0 -interlace JPEG -quality 80 my-film.jpg
+magick base.png -quality 60 -define heic:speed=2 my-film.avif
+magick base.png -resize 640x -quality 60 -define heic:speed=2 my-film-640.avif
+```
+
+The first three tiles load eagerly (the first with `fetchpriority="high"`); the rest are lazy with `sizes="auto, …"`. Browsers without `sizes="auto"` use `params.work.sizes` (default `(min-width: 48em) 45vw, 92vw`, the theme's 2-column grid); set it if your CSS changes the grid columns.
 
 **Hover trailer (optional):** put a short muted clip next to the still, with the same name and a `.mp4` extension (`static/images/gallery/my-film.mp4`).
 
