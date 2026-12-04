@@ -34,6 +34,10 @@
       html5: { vhs: { overrideNative: false, enableLowInitialPlaylist: true } }
     });
     player.addClass('vjs-reel');
+    // The native <video poster> would show from tap until frame 1 (still, then a cut to frame 1).
+    // Video.js's own poster layer covers the not-yet-started state and hides on play, so drop the
+    // native one: after a tap the frame stays black (spinner) until the video's first frame.
+    player.ready(function () { player.tech(true).el().removeAttribute('poster'); });
     el.__vjsPlayer = player;
     return player;
   }
