@@ -23,6 +23,8 @@
 
   function initVjsPlayer(el) {
     if (el.__vjsPlayer) return el.__vjsPlayer;
+    // Poster rides in data-poster so 20+ closed players don't each fetch one on page load.
+    if (el.dataset.poster) el.setAttribute('poster', el.dataset.poster);
     var player = videojs(el, {
       playsinline: true,
       preload: 'metadata',

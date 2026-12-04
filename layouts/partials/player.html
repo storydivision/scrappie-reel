@@ -26,7 +26,7 @@
         <iframe data-src="https://www.youtube-nocookie.com/embed/{{ replaceRE `.*(?:youtu\.be/|v=|embed/|shorts/)([A-Za-z0-9_-]{11}).*` "$1" . }}?rel=0" title="{{ $p.Title }}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
         {{ else }}
         {{ $isHLS := findRE `\.m3u8(\?|$)` . }}
-        <video data-vjs{{ if $isHLS }} data-hls="{{ . }}"{{ end }}{{ with (cond $isHLS $p.Params.videoFallback .) }} data-mp4="{{ . }}"{{ end }} class="video-js vjs-big-play-centered" poster="{{ printf "images/%s" $p.Params.image | relURL }}" controls preload="auto" playsinline></video>
+        <video data-vjs{{ if $isHLS }} data-hls="{{ . }}"{{ end }}{{ with (cond $isHLS $p.Params.videoFallback .) }} data-mp4="{{ . }}"{{ end }} class="video-js vjs-big-play-centered" data-poster="{{ $stem := replaceRE `\.[^.]+$` "" $p.Params.image }}{{ if fileExists (printf "static/images/%s.avif" $stem) }}{{ printf "images/%s.avif" $stem | relURL }}{{ else }}{{ printf "images/%s" $p.Params.image | relURL }}{{ end }}" controls preload="auto" playsinline></video>
         {{ end }}
       {{ else }}
         <img src="{{ printf "images/%s" .Params.image | relURL }}" alt="{{ .Params.alt | default .Title }}" loading="lazy">
