@@ -17,7 +17,7 @@
           {{- /* First row loads eagerly (LCP); sizes="auto" is only valid on lazy images. */ -}}
           {{- $lazy := ge $i 3 }}
           {{- $avif := fileExists (printf "static/images/%s.avif" $stem) }}
-          {{ if $avif }}<picture><source type="image/avif" srcset="{{ printf "images/%s-640.avif" $stem | relURL }} 640w, {{ printf "images/%s.avif" $stem | relURL }} 1280w" sizes="{{ if $lazy }}auto, {{ end }}{{ $w.sizes | default "(min-width: 48em) 45vw, 92vw" }}">{{ end -}}
+          {{ if $avif }}<picture><source type="image/avif" srcset="{{ printf "images/%s-640.avif" $stem | relURL }} 640w, {{ printf "images/%s.avif" $stem | relURL }} 1280w" sizes="{{ if $lazy }}auto, {{ end }}{{ $w.sizes | default "(min-width: 48em) calc((83.4vw - 48px) / 2), 83.4vw" }}">{{ end -}}
           <img src="{{ printf "images/%s" .Params.image | relURL }}" alt="" width="1280" height="720" {{ if $lazy }}loading="lazy"{{ else if eq $i 0 }}fetchpriority="high"{{ end }} decoding="async">
           {{- if $avif }}</picture>{{ end }}
           {{ if .Params.video }}<video data-trailer muted loop playsinline preload="none" aria-hidden="true"><source src="{{ printf "images/%s.mp4" $stem | relURL }}" type="video/mp4"></video>

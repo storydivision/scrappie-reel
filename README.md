@@ -84,7 +84,7 @@ params:
 
   work:
     intro: "A short list, on purpose."   # optional; eyebrow / heading also settable
-    sizes: "(min-width: 64em) 30vw, (min-width: 48em) 45vw, 92vw"  # optional <img sizes> fallback if your CSS changes the grid; see Films
+    sizes: "(min-width: 64em) calc((83.4vw - 64px) / 3), (min-width: 48em) calc((83.4vw - 48px) / 2), 83.4vw"  # optional <img sizes> fallback if your CSS changes the grid; see Films
 
   logos:                                 # optional section: scrolling client logos
     items:
@@ -151,7 +151,7 @@ magick base.png -quality 60 -define heic:speed=2 my-film.avif
 magick base.png -resize 640x -quality 60 -define heic:speed=2 my-film-640.avif
 ```
 
-The first three tiles load eagerly (the first with `fetchpriority="high"`); the rest are lazy with `sizes="auto, …"`. Browsers without `sizes="auto"` use `params.work.sizes` (default `(min-width: 48em) 45vw, 92vw`, the theme's 2-column grid); set it if your CSS changes the grid columns.
+The first three tiles load eagerly (the first with `fetchpriority="high"`); the rest are lazy with `sizes="auto, …"`. Browsers without `sizes="auto"` use `params.work.sizes` (default `(min-width: 48em) calc((83.4vw - 48px) / 2), 83.4vw`: the theme's 2-column grid, where 83.4vw = viewport minus the 8.3vw gutters); set it if your CSS changes the grid columns.
 
 **Hover trailer (optional):** put a short muted clip next to the still, with the same name and a `.mp4` extension (`static/images/gallery/my-film.mp4`).
 

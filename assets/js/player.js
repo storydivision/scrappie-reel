@@ -71,7 +71,12 @@
     var iframe = dialog.querySelector('iframe[data-src]');
     if (iframe) iframe.removeAttribute('src');
     var el = dialog.querySelector('video[data-vjs]');
-    if (el && el.__vjsPlayer) el.__vjsPlayer.pause();
+    var p = el && el.__vjsPlayer;
+    if (!p) return;
+    p.pause();
+    // Re-setting the source drops VHS's loader, so a closed film stops buffering (preload none
+    // keeps it idle) while the player stays warm for iOS. Reopening starts from the top.
+    if (p.hasStarted()) setVjsSources(p, el);
   }
 
   function open(id) {
@@ -156,20 +161,28 @@
     var el = d && d.querySelector('video[data-vjs]');
     if (el) setupVjs(el);
   }
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        warm(entry.target);
-        io.unobserve(entry.target);
-      });
-    }, { rootMargin: '300px 0px' });
-    tiles.forEach(function (t) { io.observe(t); });
-  } else {
-    tiles.forEach(warm);
+  // Warm-up (loads Video.js, ~200KB) waits for the first sign of a person: pointer, touch,
+  // scroll or key. Keeps it off the critical path (LCP/TBT, Lighthouse "unused JS").
+  // A tap that is the very first interaction takes the cold path.
+  function startWarm() {
+    warmEvents.forEach(function (t) { removeEventListener(t, startWarm, true); });
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          warm(entry.target);
+          io.unobserve(entry.target);
+        });
+      }, { rootMargin: '300px 0px' });
+      tiles.forEach(function (t) { io.observe(t); });
+    } else {
+      tiles.forEach(warm);
+    }
+    // Hero reel button points at a film too.
+    document.querySelectorAll('.reel-btn[data-film]').forEach(warm);
   }
-  // Hero reel button points at a film too.
-  document.querySelectorAll('.reel-btn[data-film]').forEach(warm);
+  var warmEvents = ['pointermove', 'pointerdown', 'touchstart', 'scroll', 'keydown'];
+  warmEvents.forEach(function (t) { addEventListener(t, startWarm, { capture: true, passive: true, once: true }); });
 
   // Deep link: /#film-<slug> opens that film (no autoplay: no gesture).
   if (location.hash.indexOf('#film-') === 0) open(location.hash.slice(1));
