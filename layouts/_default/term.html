@@ -1,0 +1,16 @@
+{{- /* Term page, e.g. /cars/ (site opts in: enable the term kind + permalinks). Same page as home; work.html + player.html list only this term's films. */ -}}
+{{ define "main" }}
+{{ partial "hero.html" . }}
+{{ partial "work.html" . }}
+{{ partial "logos.html" . }}
+{{ partial "about.html" . }}
+{{ partial "formats.html" . }}
+{{ partial "contact.html" . }}
+{{ partial "player.html" . }}
+{{ end }}
+
+{{ define "scripts" }}
+{{ with where .Pages "Section" "gallery" }}
+<script src="{{ (resources.Get "js/player.js" | minify | fingerprint).RelPermalink }}" defer></script>
+{{ end }}
+{{ end }}

@@ -14,7 +14,8 @@
 {{ with site.Params.opengraphImage }}<meta property="og:image" content="{{ . | absURL }}">{{ end }}
 {{ with site.Params.twitter }}<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@{{ . }}">{{ end }}
-<link rel="canonical" href="{{ .Permalink }}">
+{{ if .Params.noindex }}<meta name="robots" content="noindex">
+{{ end }}<link rel="canonical" href="{{ .Permalink }}">
 <link rel="icon" href="{{ "favicon.ico" | relURL }}" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}">
 <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}">

@@ -157,6 +157,23 @@ The first three tiles load eagerly (the first with `fetchpriority="high"`); the 
 
 Each film's own URL (`/gallery/my-film/`) redirects to `/#film-my-film`, which opens the player. These redirect URLs are left out of `sitemap.xml` so search engines index only the home page.
 
+**Category reels (optional, v0.1.15+):** give films `categories = ["cars", "comedy"]`. Term pages show the home page with only that category's films in the grid and player (prev/next stay inside the category). To publish them at `/cars/` as unlinked, unindexed reels you send by hand:
+
+```yaml
+disableKinds: [taxonomy]   # no /categories/ index
+permalinks:
+  term:
+    categories: /:slug/
+outputs:
+  term: [html]
+cascade:
+  - target: { kind: term }
+    params: { noindex: true }   # <meta name="robots" content="noindex">; any page can set params.noindex
+    sitemap: { disable: true }
+```
+
+Or set `disableKinds: [taxonomy, term]` to keep categories as data only.
+
 ### About: `content/about.md`
 
 The first paragraph becomes the large statement. A bullet list becomes numbered principles:

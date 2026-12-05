@@ -1,6 +1,6 @@
 {{- /* One <dialog> per gallery film. Contract with player.js: [data-film] opens, [data-close] closes,
      video[data-vjs] = Video.js (data-hls / data-mp4 sources), iframe[data-src] = Vimeo / YouTube embed. */ -}}
-{{ $films := where site.RegularPages.Reverse "Section" "gallery" }}
+{{ $films := where (cond (eq .Kind "term") .Pages site.RegularPages).Reverse "Section" "gallery" }}
 {{ $n := len $films }}
 {{ range $i, $p := $films }}
 {{ $id := printf "film-%s" .File.ContentBaseName }}

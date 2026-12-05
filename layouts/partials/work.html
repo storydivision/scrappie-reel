@@ -1,5 +1,7 @@
 {{- $w := site.Params.work | default dict -}}
-{{ with where site.RegularPages.Reverse "Section" "gallery" }}
+{{- /* Term page (e.g. /cars/): only that term's films. */ -}}
+{{ $films := where (cond (eq .Kind "term") .Pages site.RegularPages).Reverse "Section" "gallery" }}
+{{ with $films }}
 <section class="section work" id="work">
   <div class="section-head">
     <div>
