@@ -10,7 +10,7 @@
   <div class="hero-content">
     <div>
       {{ with $h.eyebrow }}<p class="eyebrow">{{ . }}</p>{{ end }}
-      <h1 class="display">{{ $h.headline | default site.Title | safeHTML }}<span class="dot">.</span></h1>
+      <h1 class="display">{{ if $h.homeLink }}<a class="home-link" href="{{ "/" | relURL }}">{{ end }}{{ $h.headline | default site.Title | safeHTML }}<span class="dot">.</span>{{ if $h.homeLink }}</a>{{ end }}</h1>
     </div>
     <div class="hero-aside">
       {{ if $h.socials }}<div class="hero-meta">{{ with site.Params.description }}<p>{{ . }}</p>{{ end }}{{ partial "socials.html" . }}</div>

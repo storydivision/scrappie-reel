@@ -70,6 +70,7 @@ params:
     video: videos/hero.mp4               # muted background loop (desktop)
     poster: images/hero.jpg              # optional
     reel: /gallery/showreel              # optional: hero button opens this film
+    homeLink: true                       # optional: headline links to / (v0.1.16+)
     reelLabel: "Watch the reel"
     socials: true                        # optional: social icons beside the description
 
