@@ -43,9 +43,13 @@
     ($b.fontBody | default "Instrument Sans") ($b.fontBodyStack | default "system-ui, sans-serif") -}}
 {{- with $b.heroMosaicUrl }}{{ $vars = printf "%s--hero-mosaic:url(%s);" $vars (. | relURL) }}{{ end }}
 <style>:root{ {{- $vars | safeCSS -}} }</style>
-{{ $css := resources.Get "css/main.css" | minify | fingerprint }}
-<link rel="stylesheet" href="{{ $css.RelPermalink }}">
-{{ if site.Params.customCSS }}{{ with resources.Get "css/custom.css" }}
-<link rel="stylesheet" href="{{ (. | minify | fingerprint).RelPermalink }}">
-{{ end }}{{ end }}
+{{ $css := resources.Get "css/main.css" | minify }}
+{{ $custom := "" }}{{ if site.Params.customCSS }}{{ with resources.Get "css/custom.css" }}{{ $custom = . | minify }}{{ end }}{{ end }}
+{{- if site.Params.inlineCSS }}
+{{- /* Inline: no render-blocking stylesheet requests (theme CSS has no url() refs, so paths don't break). */}}
+<style>{{ $css.Content | safeCSS }}{{ with $custom }}{{ .Content | safeCSS }}{{ end }}</style>
+{{- else }}
+<link rel="stylesheet" href="{{ ($css | fingerprint).RelPermalink }}">
+{{ with $custom }}<link rel="stylesheet" href="{{ (. | fingerprint).RelPermalink }}">{{ end }}
+{{- end }}
 </head>
