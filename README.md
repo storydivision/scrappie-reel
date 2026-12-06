@@ -7,11 +7,13 @@ Built to stay small: plain CSS, a few kilobytes of vanilla JS, no Node, no SCSS,
 ## Features
 
 - **Hero video** background loop, with an optional panning image mosaic for mobile / Low Power Mode / `prefers-reduced-motion`
-- **Film grid**: numbered tiles, optional client label, silent hover trailers on pointer devices
+- **Film grid**: numbered tiles, optional client label, silent hover trailers on pointer devices, AVIF stills with JPEG fallback, optional hover panel
+- **Category reels**: optional unlinked, unindexed per-category pages (`/cars/`) with their own grid and player
 - **Logo garden**: optional looping client-logo marquee with hover captions; pauses on hover, static wrapped row under `prefers-reduced-motion`
 - **Player** built on native `<dialog>`: Vimeo, YouTube (privacy-enhanced), plain MP4, or self-hosted **HLS** via vendored [Video.js](https://videojs.com/) (loaded only when needed). Previous/next, deep links (`/#film-<slug>`), Escape to close
 - **Mobile menu** on the native Popover API
-- **Social icons** (Instagram, TikTok, X, LinkedIn, Vimeo) as inline SVG, no icon font or third-party requests
+- **Social icons** (Instagram, Bluesky, TikTok, X, LinkedIn, Vimeo) as inline SVG, no icon font or third-party requests; in the hero, footer or contact section
+- **Contact reveal**: optional Cloudflare Turnstile check before phone + email load, so they never sit in the HTML
 - **Brand tokens** (colors, fonts) set from config, no CSS edits needed
 - **Accessible by default**: one `h1`, skip link, real links and buttons, visible focus, reduced-motion support, 44px touch targets
 - **i18n** for every UI string (`i18n/en.toml`)
@@ -53,6 +55,8 @@ params:
   email: "hello@example.com"             # shown in Contact; obfuscated in the HTML
   instagram: "handle"                    # also: bluesky (full handle, e.g. name.bsky.social), tiktok, twitter, linkedin, vimeo
   ctaLabel: "Start a project"            # nav button, links to #contact
+  customCSS: true                        # optional: load your assets/css/custom.css after the theme CSS (see Customize)
+  inlineCSS: true                        # optional: inline theme + custom CSS in <style>, no render-blocking <link> (v0.1.17+; default off)
 
   brand:
     colorGround: "#0B0C14"               # page background
@@ -155,6 +159,13 @@ magick base.png -resize 640x -quality 60 -define heic:speed=2 my-film-640.avif
 
 The first three tiles load eagerly (the first with `fetchpriority="high"`); the rest are lazy with `sizes="auto, …"`. Browsers without `sizes="auto"` use `params.work.sizes` (default `(min-width: 48em) calc((83.4vw - 48px) / 2), 83.4vw`: the theme's 2-column grid, where 83.4vw = viewport minus the 8.3vw gutters); set it if your CSS changes the grid columns.
 
+**Hover panel (optional, v0.1.18+):** `params.work.hoverPanel: true` puts a tinted, rounded panel behind a film's still and title on hover and keyboard focus (like YouTube's cards). Default tint is 7% of `colorText` over the ground. It extends 12px past the tile without moving anything, so keep the grid gaps at 24px or more if your CSS changes them. Change the look in `custom.css`:
+
+```css
+.work-grid--panel .tile:hover, .work-grid--panel .tile:focus-visible { background: color-mix(in srgb, var(--text) 10%, transparent); }
+.work-grid--panel .tile { border-radius: 16px; }
+```
+
 **Hover trailer (optional):** put a short muted clip next to the still, with the same name and a `.mp4` extension (`static/images/gallery/my-film.mp4`).
 
 Each film's own URL (`/gallery/my-film/`) redirects to `/#film-my-film`, which opens the player. These redirect URLs are left out of `sitemap.xml` so search engines index only the home page.
@@ -212,11 +223,35 @@ Got a project? Tell us about it.
 1. **Config first:** colors, fonts, copy and sections all come from `params`.
 2. **Extra CSS:** set `params.customCSS: true` and add `assets/css/custom.css` to your site. It loads after the theme's CSS.
    **Example, rounded tile corners** (theme default 2px): `.tile-media { border-radius: 6px; }`. The player frame (`.player-frame`) is separate; round it too or leave it square.
-   **Inline CSS (optional):** set `params.inlineCSS: true` to put the theme CSS (and `custom.css`) in a `<style>` tag instead of `<link>`s. Removes the render-blocking stylesheet requests (~5 KB gzipped, re-sent on every page instead of cached). Keep `url()` paths in `custom.css` absolute when inlining.
+   **Inline CSS (optional, v0.1.17+):** set `params.inlineCSS: true` to put the theme CSS (and `custom.css`) in a `<style>` tag instead of `<link>`s. Removes the render-blocking stylesheet requests (~5 KB gzipped, re-sent on every page instead of cached). Keep `url()` paths in `custom.css` absolute when inlining.
 3. **Self-host fonts:** override `layouts/partials/fonts.html` in your site with your own `@font-face` rules.
 4. **Translate:** copy `i18n/en.toml` into your site's `i18n/<lang>.toml`.
 
 Check contrast when changing colors: the accent is meant for small marks on the dark ground, not body text.
+
+## Changelog
+
+New options are opt-in: upgrading never changes a site that doesn't set them.
+
+- **v0.1.18** `params.work.hoverPanel`: tinted rounded panel behind a tile on hover/focus. Grid stills keep their rounded corners in Safari during the hover zoom.
+- **v0.1.17** `params.inlineCSS`: inline the theme + custom CSS.
+- **v0.1.16** `params.hero.homeLink`: headline links to `/`.
+- **v0.1.15** Category reels (term pages with a filtered grid + player); `params.noindex`.
+- **v0.1.14** Player shows black + a spinner until the first frame (no still-then-cut).
+- **v0.1.13** Players warm on first interaction and stop buffering on close.
+- **v0.1.12** Warmed players use `preload="none"` (no idle HLS buffering).
+- **v0.1.11** Player poster deferred to init; AVIF poster.
+- **v0.1.10** Optional AVIF `<picture>` grid stills; `params.work.sizes`.
+- **v0.1.9** Prev/next: no fade-in flash on swap; neighbouring players warmed.
+- **v0.1.8** `params.contact.reveal`: Turnstile-gated phone + email.
+- **v0.1.7** `params.footer.socials`.
+- **v0.1.6** Bluesky icon; `params.hero.socials`.
+- **v0.1.5** Play badge on video tiles; nav anchors land near the top.
+- **v0.1.4** Gallery redirect URLs left out of `sitemap.xml`.
+- **v0.1.3** Logo garden captions, tighter section spacing, social icons.
+- **v0.1.2** Fix: video played with no picture.
+- **v0.1.1** Contact section renders `content/contact.md` intro copy.
+- **v0.1.0** Initial release.
 
 ## Credits
 
