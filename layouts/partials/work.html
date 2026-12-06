@@ -10,7 +10,7 @@
     </div>
     {{ with $w.intro }}<p class="section-intro">{{ . }}</p>{{ end }}
   </div>
-  <ol class="work-grid">
+  <ol class="work-grid{{ if $w.hoverPanel }} work-grid--panel{{ end }}">
     {{ range $i, $p := . }}
     {{ $stem := replaceRE `\.[^.]+$` "" .Params.image }}
     <li>

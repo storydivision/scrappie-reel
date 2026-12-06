@@ -135,7 +135,10 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; row-gap: 72px;
 }
 .tile { display: block; text-decoration: none; color: inherit; }
-.tile-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; background: var(--band); }
+.tile-media { position: relative; display: block; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 2px; background: var(--band); isolation: isolate; } /* isolation: Safari keeps clipping corners during the hover zoom */
+/* Optional hover panel (params.work.hoverPanel): tinted rounded card behind still + caption. Padding + negative margin cancel: no layout shift; 12px fits inside the grid gaps. */
+.work-grid--panel .tile { padding: 12px; margin: -12px; border-radius: 12px; transition: background-color .2s ease; }
+.work-grid--panel .tile:hover, .work-grid--panel .tile:focus-visible { background: color-mix(in srgb, var(--text) 7%, transparent); }
 .tile-media img, .tile-media video {
   position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
   transition: transform .7s cubic-bezier(.2, .7, .2, 1), opacity .3s ease;
@@ -372,7 +375,7 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
   html { scroll-behavior: auto; }
   .hero-video { display: none; }
   .hero-mosaic { display: block; animation: none; }
-  .tile-media img, .tile-media video, .tile-play, .brand img { transition: none; }
+  .tile-media img, .tile-media video, .tile-play, .brand img, .work-grid--panel .tile { transition: none; }
   .player[open] { animation: none; }
   .logos-track { animation: none; width: auto; }
   .logos-marquee { margin-inline: 0; -webkit-mask-image: none; mask-image: none; }

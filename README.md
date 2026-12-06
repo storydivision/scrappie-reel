@@ -86,6 +86,7 @@ params:
   work:
     intro: "A short list, on purpose."   # optional; eyebrow / heading also settable
     sizes: "(min-width: 64em) calc((83.4vw - 64px) / 3), (min-width: 48em) calc((83.4vw - 48px) / 2), 83.4vw"  # optional <img sizes> fallback if your CSS changes the grid; see Films
+    hoverPanel: true                     # optional: tinted rounded panel behind a film's still + title on hover/focus (v0.1.18+; default off)
 
   logos:                                 # optional section: scrolling client logos
     items:
@@ -210,7 +211,7 @@ Got a project? Tell us about it.
 
 1. **Config first:** colors, fonts, copy and sections all come from `params`.
 2. **Extra CSS:** set `params.customCSS: true` and add `assets/css/custom.css` to your site. It loads after the theme's CSS.
-   **Example, rounded tile corners** (theme default 2px): `.tile-media { border-radius: 6px; isolation: isolate; }`. `isolation` keeps Safari clipping the corners while the hover zoom animates. The player frame (`.player-frame`) is separate; round it too or leave it square.
+   **Example, rounded tile corners** (theme default 2px): `.tile-media { border-radius: 6px; }`. The player frame (`.player-frame`) is separate; round it too or leave it square.
    **Inline CSS (optional):** set `params.inlineCSS: true` to put the theme CSS (and `custom.css`) in a `<style>` tag instead of `<link>`s. Removes the render-blocking stylesheet requests (~5 KB gzipped, re-sent on every page instead of cached). Keep `url()` paths in `custom.css` absolute when inlining.
 3. **Self-host fonts:** override `layouts/partials/fonts.html` in your site with your own `@font-face` rules.
 4. **Translate:** copy `i18n/en.toml` into your site's `i18n/<lang>.toml`.
