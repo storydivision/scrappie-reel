@@ -129,6 +129,7 @@ hugo new gallery/my-film.md
 +++
 title = "Clean Water"
 client = "NRDC"                          # optional, shown beside the title
+clientLink = "https://www.instagram.com/nrdc_org/"  # optional (v0.1.19+): icon after the client name in the player, opens in a new tab
 date = 2026-01-15                        # grid order: oldest first
 image = "gallery/my-film.jpg"            # under static/images/
 alt = "Two kids at a water pump"
@@ -136,6 +137,8 @@ video = "https://vimeo.com/123456789"
 +++
 Optional notes, shown under the player.
 ```
+
+`clientLink` needs `client`. The icon comes from the link's site: Instagram, TikTok, Bluesky, X, LinkedIn or Vimeo get their logo, any other site gets an arrow. Shown in the player only, not on the grid.
 
 `video` accepts:
 
@@ -233,6 +236,7 @@ Check contrast when changing colors: the accent is meant for small marks on the 
 
 New options are opt-in: upgrading never changes a site that doesn't set them.
 
+- **v0.1.19** `clientLink` front matter: platform icon after the client name in the player.
 - **v0.1.18** `params.work.hoverPanel`: tinted rounded panel behind a tile on hover/focus. Grid stills keep their rounded corners in Safari during the hover zoom.
 - **v0.1.17** `params.inlineCSS`: inline the theme + custom CSS.
 - **v0.1.16** `params.hero.homeLink`: headline links to `/`.
