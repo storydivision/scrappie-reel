@@ -276,8 +276,8 @@ h1, h2, h3 { font-weight: 400; margin: 0; }
 .player-count { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .player-title { font-family: var(--font-display); font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15; }
 .player-client { font-size: 12px; text-transform: uppercase; letter-spacing: 0.16em; color: var(--muted); }
-/* clientLink: platform icon after the client name; 44px tap box, negative margins keep the row height. */
-.player-client-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -16px -16px -16px -10px; vertical-align: middle; color: var(--muted); transition: color .2s; }
+/* clientLink: platform icon after the client name, its bottom on the text baseline; 44px tap box, negative margins keep the row height. */
+.player-client-link { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin: -16px -16px -16px -10px; vertical-align: baseline; color: var(--muted); transition: color .2s; }
 .player-client-link:hover { color: var(--accent); }
 .player-client-link .social-icon { width: 13px; height: 13px; }
 .player-frame { position: relative; aspect-ratio: 16 / 9; background: #000; border-radius: 2px; overflow: hidden; }
