@@ -236,6 +236,7 @@ Check contrast when changing colors: the accent is meant for small marks on the 
 
 New options are opt-in: upgrading never changes a site that doesn't set them.
 
+- **v0.1.20** Player opens with focus on Close (`autofocus`), not the first link in the bar.
 - **v0.1.19** `clientLink` front matter: platform icon after the client name in the player.
 - **v0.1.18** `params.work.hoverPanel`: tinted rounded panel behind a tile on hover/focus. Grid stills keep their rounded corners in Safari during the hover zoom.
 - **v0.1.17** `params.inlineCSS`: inline the theme + custom CSS.
