@@ -236,6 +236,7 @@ Check contrast when changing colors: the accent is meant for small marks on the 
 
 New options are opt-in: upgrading never changes a site that doesn't set them.
 
+- **v0.1.23** `clientLink` icon sized to the client name's cap height.
 - **v0.1.22** `clientLink` icon optically on the baseline (1px lower; taller fallback arrow).
 - **v0.1.21** `clientLink` icon sits on the client name's baseline.
 - **v0.1.20** Player opens with focus on Close (`autofocus`), not the first link in the bar.
